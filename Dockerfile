@@ -19,11 +19,11 @@ WORKDIR /app
 COPY . .
 #Copia todo o projeto pra dentro do container: código, pom.xml, src/
 
-RUN mvn clean install -DskipTest
+RUN mvn clean install -DskipTests
 #Executa dentro do container: baixa dependências, compila, gera o JAR em /app/target
 FROM eclipse-temurin:21-jdk
 WORKDIR /app
-COPY --from=build /app/target/*.jar app.jar
+COPY --from=BUILD /app/target/*.jar /app/bff-agendador-tarefas.jar
 #   --from=build : “não copia do meu PC copia de outro estágio do Dockerfile”
 #   *.jar é só: “qualquer JAR que estiver aí”
 #   app.jar: “pega o JAR do container build e salva aqui como app.jar”
